@@ -428,8 +428,6 @@ function Bonobo.evaluate_node!(tree::Bonobo.BnBTree, node::FrankWolfeNode)
     # improvement of the lower bound using strong convexity
     lower_bound = tightening_lowerbound(tree, node, x, lower_bound)
 
-    lower_bound = max(lower_bound, 0.0)
-
     if tree.root.options[:custom_tightening] !== nothing
         lower_bound =
             tree.root.options[:custom_tightening](tree, node, x, lower_bound)
